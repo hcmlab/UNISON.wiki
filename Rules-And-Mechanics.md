@@ -18,5 +18,62 @@ Learning Speed (LS) | Random integer between 50 and 15 divided by 100 (normal di
 Stress Level (SL) | 0 | Adds an additional penalty on health point loss, increases through working and learning (int)
 Education Level (EL) | 1 | Affects the income (int)
 
+# Actions 
+
+Players can take the following **logged** actions within the various stations:
+
+
+Action | Location | Phase | Cost (MU) | Effect
+-- | -- | -- | -- | --
+Create Petition | Town Hall | Evening | - | Making a petition available for voting
+Vote on Petition | Town Hall | Day | - | Decision comes into effect or not
+Close Petition | Town Hall | Evening | - | Close a petition therefore deciding if it will take effect (Automatically matches all yes and no votes)
+List all open petitions | Town Hall | Day / Evening | - | Display all currently open petitions
+Delete petition | Town Hall | Evening | - | Deletes a petition opened by this player
+Buy Health Points | Mall | Day | 10 | Increases health points (health gain is decreased for every prior usage)
+Buy Disinfectant | Mall | Day | 10 | Grants immunity to infection for the round
+Buy Health Check | Mall | Day | 15 | Grants details on health status, including stress level, infection status and health points
+Gift to other Player | Mall | Day | Custom | Transfers Money Units to another player as a gift
+Invest in stocks | Mall | Day | Custom | Grants a dividend (15%) in money units, boosts the economy
+Invest in Vaccination Fund | Mall | Day | Custom | Increases the chance to find a vaccine
+Work | Office | Day | - | Increases the money units (2 * office factor which is initially 5 * education level) and stress level
+Learn | School | Day | 10 | Increases the education (Change equals the learning speed of the player) and stress level (By 4)
+Relax | Lounge | Evening | 5 | Decreases the stress level
+Buy Care Package | Hospital | On Entry | 20 | Reduces the hospital stay to one day
+The following Actions are listed for a complete list only as they happen implicitly
+Visit | Mall | Day | - | Enter the building if possible
+Exit | Mall | Evening | - | Leave the building if possible
+Visit | Town Hall | Day / Evening | - | Enter the building if possible
+Exit | Town Hall | Day | - | Leave the building if possible
+Visit | Market Square | Day / Evening | - | Enter the building if possible
+Exit | Market Square | Day / Evening | - | Leave the building if possible
+Visit | Home | Day / Evening | - | Enter the building if possible
+Exit | Home | Day / Evening | - | Leave the building if possible
+Visit | Office | Day | - | Enter the building if possible
+Exit | Office | Day | - | Leave the building if possible
+Visit | School | Day | - | Enter the building if possible
+Exit | School | Day | - | Leave the building if possible
+Visit | Lounge | Evening | - | Enter the building if possible
+Exit | Lounge | Evening | - | Leave the building if possible
+
+> Note: Work and Learn are exclusive from one another. Only one of these actions can be performed in a round and not more than once. Meaning a player has to choose if they want to learn or work.
+
+# Stations
+
+* There are eight stations that players can or must visit:
+* The mall (supermarket, bank, pharmacy), where players can purchase goods and services that they require or are helpful for the game.
+* The office, where players can earn money.
+* The lounge, where players can reduce their stress level.
+* The school, where players can learn and raise their education.
+* Home, where players can be in quarantine and gain information about the gameplay.
+* The town hall, where they can decide on changes that affect the gameplay
+* The hospital, where people are staying that run out of HP
+* Market Square that acts as a social infoboard
+
+## Mall
+
+Accessibility | Actions
+|--|--|
+Day Phase | Buy HP, Buy Disinfectant, Buy Health Check, Gift, Invest in Stocks, Invest in Vaccination Fund
 
 
