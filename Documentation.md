@@ -1,10 +1,12 @@
-# Gameplay
+# Rules And Mechanics
+
+## Gameplay
 
 The game starts with everyone being at home. Every player is initialized with a certain amount of MU, HP, a Learning Speed and an infection status. Initially their ED is 1. They can now visit the other stations with the restriction that they have to choose between the office and the school every round and can visit one of them only once per round. After each round the players lose 10 HP and if they are infected with a virus another 10 HP. Additionally, if they encountered an infected person in one of the stations, there is a chance that they become infected. Every round consists of two phases: The daylight phase, during which they can go to the office, school, town hall, and mall, and the evening phase, in which they have to choose between visiting the lounge, home, and the town hall if there is a town hall meeting.
 
 The duration of the **Day Phase** can be customized before starting the game and has the same duration throughout each round. The **Night Phase** has no set duration and can only be ended by the host.
 
-# Players
+## Players
 
 Players have the following six attributes:
 
@@ -18,7 +20,7 @@ Learning Speed (LS) | Random integer between 50 and 15 divided by 100 (normal di
 Stress Level (SL) | 0 | Adds an additional penalty on health point loss, increases through working and learning (int)
 Education Level (EL) | 1 | Affects the income (int)
 
-# Actions 
+## Actions 
 
 Players can take the following **logged** actions within the various stations:
 
@@ -58,7 +60,7 @@ Exit | Lounge | Evening | - | Leave the building if possible
 
 > Note: Work and Learn are exclusive from one another. Only one of these actions can be performed in a round and not more than once. Meaning a player has to choose if they want to learn or work.
 
-# Stations
+## Stations
 
 * There are eight stations that players can or must visit:
 * The mall (supermarket, bank, pharmacy), where players can purchase goods and services that they require or are helpful for the game.
@@ -70,7 +72,7 @@ Exit | Lounge | Evening | - | Leave the building if possible
 * The hospital, where people are staying that run out of HP
 * Market Square that acts as a social infoboard
 
-## Mall
+### Mall
 
 Accessibility | Actions
 |--|--|
@@ -85,7 +87,7 @@ The mall aggregates in-game actions that are associated with a bank (money inves
 * The stock fund: Players can purchase stocks and get every round 15% dividend for it. Additionally, every round the office factor increases by (gross stock investment/400), which means that for every 400 MU of stocks the factor increases by 1 every round.
 Send money to other players 
 
-## Office
+### Office
 
 Accessibility | Actions
 |--|--|
@@ -94,7 +96,7 @@ Day Phase |Work
 Each day phase, players can either work at the office to gain money based on their education level or go to school to increase their education level. By registering in the office, players get an amount of money that equals (2 x ED x Office factor) MU. However, it increases their SL by 1.
 
 
-## School 
+### School 
 
 Accessibility | Actions
 |--|--|
@@ -102,7 +104,7 @@ Day Phase | Learn
 
 If players want to invest in better future income, they can increase their education level once per day by learning in school. By registering in the school, players can increase their ED in the height of their LS. However, it increases their SL by 4.
 
-## Lounge 
+### Lounge 
 
 Accessibility | Actions
 |--|--|
@@ -111,7 +113,7 @@ Night Phase | Relax
 The lounge can be accessed day and night. It serves as a social hub in the evening phases if no petitions need to be created or discussed. Furthermore, the "relax" action can be used to reduce one’s stress level.
 The lounge is one of two meeting places. Every stay in the lounge reduces their SL by 6 and .
 
-## Town Hall 
+### Town Hall 
 
 Accessibility | Actions
 |--|--|
@@ -119,7 +121,7 @@ Day Phase, Night Phase | Create Petition, Vote on Petitions, Delete Petition, Li
 
 The town hall is the space for social participation. Game rule changes can be discussed, formulated as a petition through specific UI, and then opened for voting. Votes can then be placed starting from the next day phase.
 
-## Hospital 
+### Hospital 
 
 Accessibility | Actions
 |--|--|
@@ -127,7 +129,7 @@ Only and automatically on 0 HP | Buy Care Package
 
 The hospital is a special building that can only be entered when a player’s HP reaches zero. They then spend two rounds (day/night phases) in the hospital until they are recovered. They can purchase the care package in the hospital for 10 MU, such that their hospital stay is reduced to one round. In the case the health insurance exists this is automatically purchased. 
 
-## Home 
+### Home 
 
 Accessibility | Actions
 |--|--|
@@ -135,7 +137,7 @@ Day Phase |
 
 Each round, all players spawn at home. Home offers access to a manual on game rules and the buildings/stations through an integrated web browser. Home can also be used for isolation to prevent the spreading of the virus. 
 
-## Market Square 
+### Market Square 
 
 Accessibility | Actions
 |--|--|
@@ -144,7 +146,7 @@ Day Phase, Night Phase |
 The market square acts as a social hub during the day and provides information on the in-game economy and infection numbers through graphs that are displayed through an in-game browser
 
 
-# Scales 
+## Scales 
 
 Furthermore, there are a couple of scales that influence the gameplay (These values can be adjusted in the "scales_raw" xml-file:
 
@@ -171,7 +173,7 @@ hp loss due to covid | 10
 cost lounge | 5
 cost care package | 20
 
-# Infection 
+## Infection 
 
 Initially every player is set with an infection status. This infection status can change by five mechanisms:
 
@@ -183,9 +185,9 @@ After a hospital stay players are automatically not infected | Cure
 The vaccine cures all players. | Cure
 There is a 10% chance for every player to spontaneously get infected after every round, if otherwise no one is infected anymore. This is only prevented if the vaccine is available. This means that the only way to end the pandemic is for the vaccine to be available. All players staying at home is not a possible strategy to end the effects of Corona. | Infection
 
-# Petition And Votes 
+## Petitions And Votes 
 
-## Petitions
+### Petitions
 
 The petition mechanism consists of a series of steps
 1. Create a petition
@@ -208,7 +210,7 @@ During the day phases every player should be able to vote on the petitions that 
 **Step 4 – Close the petition**
 During a town hall meeting in the night phase open petitions can be closed by sending the actioncode closevote that requires the voteid. This actioncode automatically counts the votes and implements the result.
 
-## Votes 
+### Votes 
 
 During a town hall meeting the present players can design a petition. These petition follow one of eight basic patterns:
 
@@ -354,6 +356,21 @@ petition_template_id | Meaning
 > Example Entry:
 {"player_plays_on_instance_id":24, "petition_id":6, "is_positive":1, "created_at":"2022-08-20 15:22:46.758234"}
 
+# Further Requirements
 
+## Photon PUN 
+
+PUN Version: 2.40 Photon lib: 4.1.6.11
+
+We used Photon PUN as our multiplayer network solution. In order to use the project in its provided form, please install Photon PUN. Furthermore PUN App Ids are required. Enter these Ids under "Assets/Photon/PhotonUnityNetworking/Resources/PhotonServerSettings.asset" in the input fields "App Id PUN" and 
+"App Id Voice". 
+
+## TextMeshPro 
+
+Please install all TextMeshPro sample assets directly in Unity.
+
+## URP 
+
+We used the URP from Unity for the project.
 
 
